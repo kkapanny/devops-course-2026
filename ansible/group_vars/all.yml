@@ -1,0 +1,6 @@
+---
+app_image: "ghcr.io/kkapanny/devops-ci-app"
+app_tag: "51dc05193c06283e541c8db853dfabe1f69fcbef"
+app_container_name: "devops-ci-app"
+app_host_port: 5000
+app_internal_port: 5000
