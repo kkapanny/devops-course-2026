@@ -290,6 +290,46 @@ VM `devops-vm` с Ubuntu Server 24.04 ARM64, доступная по Host-only �
 ```text
 ghcr.io/kkapanny/devops-ci-app
 
+```
+
+Полный тег проверенной версии:
+
+```text
+51dc05193c06283e541c8db853dfabe1f69fcbef
+```
+
+Контейнер публикует порт `5000` только на `127.0.0.1`. Внешние HTTP-запросы принимает Nginx на порту `80` и передаёт их приложению.
+
+Health endpoint:
+
+```text
+/health
+```
+
+Первоначальный запуск:
+
+```bash
+cd ansible
+ansible-playbook -i inventory/bootstrap.ini site.yml \
+  --ask-pass --ask-become-pass
+```
+
+Последующие запуски:
+
+```bash
+cd ansible
+ansible-playbook site.yml
+```
+
+Read-only аудит:
+
+```bash
+cd ansible
+ansible-playbook verify.yml
+```
+
+Пароли и закрытые SSH-ключи в репозитории не хранятся.
+
 ## 11. Дополнительные сведения
 
 Полное доменное имя сервера:
